@@ -19,24 +19,32 @@ body {
     gap: 1.25rem;
     padding: clamp(1rem, 5vw, 3rem);
     color: var(--ink);
-    background: radial-gradient(ellipse at top, #315946, transparent 60%), #132e25;
+    background-color: #132e25;
+    background-image: radial-gradient(ellipse at top, #ffffff26, transparent 68%);
+    animation: holiday-background 16s ease-in-out infinite;
     font-family: system-ui, sans-serif;
 }
 
 .site-title {
     width: min(100%, 44rem);
     color: #fff;
-    font-family: Georgia, serif;
-    font-size: 1.65rem;
+    font-size: clamp(1.1rem, 5.5vw, 1.85rem);
+    font-weight: 850;
+    text-align: center;
     text-shadow: 0 1px 4px #12322f;
 }
 
 .wrap {
     width: min(100%, 44rem);
     padding: clamp(1.25rem, 6vw, 3.75rem);
-    border-top: 5px solid #a3273d;
+    border-top: 0;
+    background-image: repeating-linear-gradient(
+        125deg, #aa233a 0 12px, #fdf6e6 12px 24px, #237451 24px 36px, #fdf6e6 36px 48px
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 8px;
     border-radius: 0.35rem;
-    background: var(--paper);
+    background-color: var(--paper);
     box-shadow: 0 1rem 3rem #102e3033;
 }
 
@@ -51,9 +59,8 @@ body {
 
 h1 {
     margin: 0.75rem 0;
-    font-family: Georgia, serif;
     font-size: clamp(2.7rem, 11vw, 6.5rem);
-    font-weight: 400;
+    font-weight: 850;
     font-variant-numeric: lining-nums tabular-nums;
     line-height: 1;
 }
@@ -87,12 +94,36 @@ h1 {
     font-size: 0.9rem;
 }
 
-.site-title::before {
-    content: "❄";
-    margin-right: 0.6rem;
-    color: #f3d49a;
+.holiday-garland {
+    margin: 1.3rem 0 0;
+    font-size: clamp(1.1rem, 4.5vw, 2rem);
+    line-height: 1.6;
 }
 
 .status {
     color: #8b2033;
+}
+
+h1 {
+    color: #8b2033;
+    animation: holiday-reading 16s ease-in-out infinite;
+}
+
+@keyframes holiday-background {
+    0%, 100% { background-color: #132e25; }
+    33% { background-color: #66152b; }
+    66% { background-color: #183c63; }
+}
+
+@keyframes holiday-reading {
+    0%, 100% { color: #8b2033; }
+    33% { color: #1d644a; }
+    66% { color: #214e7c; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    h1 {
+        animation: none;
+    }
 }
